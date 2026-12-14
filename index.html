@@ -1490,6 +1490,18 @@ html:lang(bo) .prepListen{line-height:1.6;padding-block:.24em;flex:none}
 .levelNote{font-size:clamp(13px,min(1.48cqw,2.42cqh),27px)}
 .levelNote .ico{rotate:-45deg;stroke-width:2.7}
 .levelHelp{color:#844423;margin-top:.7em;font-size:15px}
+.voiceCredit{display:flex;align-items:center;justify-content:center;gap:.45em;margin-top:.54em;font:500 clamp(12px,min(3.35vw,1.95dvh),19px)/1.25 var(--sans);color:#744022}
+.voiceCredit:before,.voiceCredit:after{content:"";flex:0 1 3.4em;height:1px;background:linear-gradient(to right,transparent,#bd7d3b)}
+.voiceCredit:after{transform:scaleX(-1)}
+.voiceCredit .ico{height:1.14em;width:1.14em}
+.voiceCredit span{flex:none}
+.voiceCredit strong{color:#5a2b15;white-space:nowrap}
+html:lang(bo) .voiceCredit{font-weight:400;line-height:1.48}
+.selectMode .voiceCredit{font-size:clamp(12px,3.35vw,15px)}
+@media(max-height:470px){
+ .voiceCredit,.selectMode .voiceCredit{font-size:11.5px;margin-top:.35em}
+ .selectMode .levelHelp{margin-top:.35em}
+}
 .selectMode{width:min(94vw,600px);padding:clamp(18px,4vw,23px)}
 .selectMode .levelChoices{grid-template-columns:1fr;margin:16px 0 18px;gap:11px}
 .selectMode .levelChoice{height:auto;min-height:72px;padding:10px 12px;gap:12px;font-size:clamp(15px,4vw,20px)}
@@ -1870,6 +1882,7 @@ function nextRoom(){
 const miniGamesTitle=()=>tr('Игры в чайной','ཇ་ཁང་གི་རྩེད་མོ།')
 const levelTitle=()=>tr('Выбери свой уровень','བྱེད་ཐབས་འདེམས་རོགས།')
 const levelNote=()=>'<p class="levelNote">'+ico('next')+'<span>'+tr('Уровень всегда можно сменить в правом верхнем углу.','གཡས་ཀྱི་སྟེང་ཟུར་ནས་ནམ་ཡིན་ཡང་བརྗེ་ཆོག')+'</span></p>'
+const voiceCredit=()=>'<p class="voiceCredit">'+ico('headphones')+'<span>'+tr('Основная озвучка — <strong>Monlam AI</strong>','སྨོན་ལམ་ཀློག་འདོན་རིག་ནུས།')+'</span></p>'
 const hallDecor=()=>'<div class="weather" aria-hidden="true"></div><div class="steam" aria-hidden="true"><i></i><i></i><i></i></div><div class="beacon"></div>'
 const sign=()=>'<h1><i></i>'+document.title+'<i></i></h1>'
 function levelChoices(){
@@ -1885,11 +1898,11 @@ function levelChoices(){
 }
 function entrance(){
  game.innerHTML='<div class="stage opening">'+hallDecor()+'<header class="lobbyHead">'+sign()+'</header>'+
- '<section class="levelPanel" aria-labelledby="level-title"><h2 id="level-title">'+levelTitle()+'</h2>'+levelChoices()+levelNote()+'</section></div>'
+ '<section class="levelPanel" aria-labelledby="level-title"><h2 id="level-title">'+levelTitle()+'</h2>'+levelChoices()+levelNote()+voiceCredit()+'</section></div>'
 }
 function modesModal(){
  stop()
- modal(levelTitle(),levelChoices()+levelNote()+'<p class="levelHelp">'+ico('paw')+tr('Подсказка есть в каждой игре.','རོགས་རམ།')+'</p>','selectMode')
+ modal(levelTitle(),levelChoices()+levelNote()+'<p class="levelHelp">'+ico('paw')+tr('Подсказка есть в каждой игре.','རོགས་རམ།')+'</p>'+voiceCredit(),'selectMode')
 }
 function teaGames(){
  stop()
