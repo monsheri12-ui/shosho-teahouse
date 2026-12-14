@@ -1461,84 +1461,164 @@ html:lang(bo) .prepListen{line-height:1.6;padding-block:.24em;flex:none}
  .prepHelp .prepNote{padding:.25em .4em .4em}
 }
 
-/* Keep the windows, faces and the centre of the painting free. */
-.welcomeActions{position:absolute;bottom:max(3.5cqh,var(--btm));left:50%;translate:-50% 0;width:min(89cqw,134cqh);display:grid;gap:3cqh;justify-items:center}
-.testSound{height:clamp(39px,6.9cqh,79px);font-size:clamp(15px,min(1.82cqw,2.7cqh),32px)}
-.menuGrid{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:min(1.65cqw,2.6cqh);height:20cqh}
-.entryTile,.miniCard{
- min-height:0;min-width:0;flex-direction:column;gap:.15em;
+/* One illustrated entrance, three ways to learn. */
+.opening .lobbyHead{justify-content:center}
+.opening .lobbyHead h1{position:relative;inset:auto;translate:none}
+.opening:before,.welcome:before{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#50231320 28%,#32170966);pointer-events:none}
+.levelPanel,.selectMode,.teaPicker{
+ color:var(--ink);border:3px solid #60260f;border-radius:clamp(19px,2.6vmin,33px);text-align:center;
+ background:radial-gradient(ellipse at top,#fffbed,#fff0ce 65%,#f6d698);
+ box-shadow:inset 0 0 0 2px #ffe28c,inset 0 0 0 4px #d29339,inset 0 0 0 6px #fff3d2,0 3px 0 #a15220,0 6px 0 #4d210e,0 13px 27px #36150685;
+}
+.levelPanel{position:absolute;bottom:max(3.4cqh,var(--btm));width:min(92cqw,143cqh);left:50%;translate:-50% 0;padding:2.3cqh 2.1cqw 2.1cqh}
+.levelPanel h2,.selectMode h2,.teaPicker h2{color:#643319;display:flex;align-items:center;justify-content:center;gap:.58em;text-shadow:0 1px white}
+.levelPanel h2{font-size:min(3.15cqw,4.5cqh);line-height:1.15}
+.levelPanel h2:before,.levelPanel h2:after,.teaPicker h2:before,.teaPicker h2:after{
+ content:"";width:.27em;height:.27em;background:#cb7a2d;transform:rotate(45deg);box-shadow:0 0 0 .07em #fff5d3,0 0 0 .1em #c87c30}
+.levelChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2cqw;margin:1.8cqh 0 2.15cqh}
+.levelChoice,.miniCard{border:2px solid #d69347;border-radius:clamp(14px,2.5vmin,24px);background:linear-gradient(170deg,#fffef8,#fff5db);box-shadow:inset 0 0 0 2px #fffdf6,0 3px #be7431,0 5px 9px #94381721}
+.levelChoice{height:21cqh;flex-direction:column;justify-content:center;gap:1.05cqh;padding:.7cqh .86cqw 1.1cqh;font-size:clamp(15px,min(1.56cqw,2.55cqh),32px)}
+.levelChoice.chosen,.miniCard.started{border-color:#088272;box-shadow:inset 0 0 0 2px #f5fff7,0 3px #005847;background:linear-gradient(#f2fff3,#dcf3df)}
+.levelIcon{display:block;flex:none;position:relative;aspect-ratio:1;width:min(8.55cqh,7.8cqw);border-radius:50%;overflow:hidden;filter:drop-shadow(0 2px 2px #7b340448)}
+.levelIcon img{position:absolute;inset:0;width:100%;height:auto;max-height:none}
+.levelCopy{display:block}
+.levelCopy strong{font:700 1.09em/1.08 var(--serif);display:block;text-wrap:balance}
+.levelCopy small{display:block;font-size:.8em;line-height:1.21;color:#71422c;font-weight:500;margin-top:.4em;text-wrap:balance}
+.levelChoice>.ico{position:absolute;top:.75em;right:.75em;color:#b47939;width:1em;height:1em}
+.levelChoice .i-tick{color:#007269}
+.levelNote,.levelHelp{display:flex;align-items:center;justify-content:center;color:#0a655b;gap:.45em;line-height:1.24;text-wrap:balance}
+.levelNote{font-size:clamp(13px,min(1.48cqw,2.42cqh),27px)}
+.levelNote .ico{rotate:-45deg;stroke-width:2.7}
+.levelHelp{color:#844423;margin-top:.7em;font-size:15px}
+.selectMode{width:min(94vw,600px);padding:clamp(18px,4vw,23px)}
+.selectMode .levelChoices{grid-template-columns:1fr;margin:16px 0 18px;gap:11px}
+.selectMode .levelChoice{height:auto;min-height:72px;padding:10px 12px;gap:12px;font-size:clamp(15px,4vw,20px)}
+.selectMode .levelIcon{width:clamp(38px,10vw,64px)}
+.selectMode .levelNote{font-size:clamp(13px,3.45vw,17px)}
+.selectMode .levelHelp{font-size:clamp(13px,3.45vw,16px)}
+.selectMode .levelChoice{flex-direction:row;text-align:left}
+.selectMode .levelCopy{flex:1}
+.selectMode .levelChoice>.ico{position:static}
+.selectMode .levelCopy strong,.selectMode .levelCopy small{text-wrap:pretty}
+.selectMode h2{font-size:clamp(20px,5.2vw,32px)}
+html:lang(bo) .levelChoice strong{font-weight:400;font-size:1.3em;line-height:1.35}
+html:lang(bo) .levelPanel h2{line-height:1.32}
+html:lang(bo) .levelNote{line-height:1.5}
+/* The counter holds just four cards. */
+.menuGrid{position:absolute;bottom:max(3.7cqh,var(--btm));width:min(90cqw,135cqh);left:50%;translate:-50% 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:min(1.6cqw,2.6cqh);height:24cqh}
+.entryTile,.miniCard{min-height:0;min-width:0;flex-direction:column;gap:.14em}
+.entryTile{
+ font:700 clamp(14px,min(1.88cqw,3.16cqh),42px)/1.12 var(--serif);padding:.3em .13em .6em;
  border:2px solid #6e3419;color:#522813;text-shadow:0 1px #fff9dc;
  background:radial-gradient(ellipse at 50% 17%,#fffdf1,#fff1cc 65%,#fbd490);
  box-shadow:inset 0 0 0 2px #ffe699,inset 0 0 0 3px #d39443,inset 0 0 0 5px #fff7d9,0 3px 0 #ae5d2a,0 5px 0 #4d210e,0 10px 13px #30110477;
  border-radius:1em;
 }
-.entryTile{font:700 clamp(14px,min(1.9cqw,3.2cqh),42px)/1.1 var(--serif);padding:.28em .12em .52em}
-.entryTile:before,.entryTile:after{content:"";position:absolute;top:.65em;left:.65em;background:#c38744;width:.24em;aspect-ratio:1;rotate:45deg;box-shadow:0 0 0 1px #fffbde}
-.entryTile:after{left:auto;right:.65em}
+.entryTile:before,.entryTile:after{content:"";position:absolute;top:.68em;left:.68em;background:#c38744;width:.24em;aspect-ratio:1;rotate:45deg;box-shadow:0 0 0 1px #fffbde}
+.entryTile:after{left:auto;right:.68em}
 .entryTile strong{font-weight:inherit}
+.entryTile small{font:600 max(12px,.62em)/1.18 var(--sans);color:#24685e}
 .entryArt{position:relative;display:block;aspect-ratio:1;min-height:0;flex:1;max-width:87%;filter:drop-shadow(0 .1em .07em #77360a25)}
 .entryArt>img{position:absolute;inset:0;display:block;width:100%;height:100%}
 .entryArt>.tib,.entryArt>.ico{position:absolute;top:49%;left:45%;translate:-50% -50%;color:#fff2c2;rotate:-4deg;text-shadow:none}
-.entryArt>.tib{font-size:1.52em}
+.entryArt>.tib{font-size:1.55em}
 .entryArt>.ico{width:32%;height:32%}
-html:lang(bo) .entryTile{font-weight:400;line-height:1.45;padding-bottom:.3em}
-@media (hover:hover){.entryTile:enabled:hover,.miniCard:enabled:hover{translate:0 -3px;filter:brightness(1.04)}}
-@media(max-aspect-ratio:6/5){
- .welcomeActions{width:91cqw;gap:2.25cqh;bottom:max(2.9cqh,var(--btm))}
- .menuGrid{height:33cqh;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.85cqh 3cqw}
- .entryTile{font-size:clamp(14px,min(4.38cqw,2.62cqh),32px);padding:.4em .12em .6em}
- .testSound{height:clamp(42px,6.45cqh,74px);font-size:clamp(16px,min(4.8cqw,2.85cqh),29px)}
-}
-@media(min-aspect-ratio:6/5) and (max-height:520px){
- .welcomeActions{width:95cqw;bottom:3cqh;gap:2.8cqh}
- .menuGrid{height:21cqh;gap:1.2cqw}
- .entryTile{padding:.34em .1em .48em;font-size:clamp(12px,min(2.22cqw,3.72cqh),19px);gap:0}
- .entryTile:before,.entryTile:after{display:none}
- .testSound{height:clamp(33px,9.2cqh,45px);font-size:clamp(13px,3.7cqh,19px)}
-}
-.teaPicker{width:min(94vw,750px);text-align:center;padding:clamp(15px,3vw,28px)}
-.teaGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(9px,1.6vw,18px);margin:clamp(13px,2.8dvh,27px) 0}
-.miniCard{font-size:clamp(14px,min(2.22vw,2.8dvh),20px);height:clamp(87px,23dvh,185px);padding:6px 3px 10px;gap:3px;background:#fffaf0;box-shadow:0 3px #c88034;border-color:#dfab62}
-.miniCard>img{flex:1;width:100%;max-width:80%}
-.teaRank{position:absolute;display:grid;place-items:center;top:6px;left:6px;width:1.6em;aspect-ratio:1;border-radius:50%;background:#fbe5b4;font-size:.86em}
+html:lang(bo) .entryTile{font-weight:400;line-height:1.36;padding-bottom:.4em}
+html:lang(bo) .entryTile small{font-weight:400;line-height:1.48;font-size:.82em}
+@media (hover:hover){.entryTile:enabled:hover,.miniCard:enabled:hover,.levelChoice:enabled:hover{translate:0 -3px;filter:brightness(1.04);border-color:#157662}}
+/* Six host portraits with short directions. */
+.teaPicker{width:min(94vw,840px);padding:clamp(15px,3vw,29px)}
+.teaGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,17px);margin:clamp(13px,2.45dvh,26px) 0}
+.miniCard{font-size:clamp(15px,min(2.3vw,3dvh),23px);height:clamp(114px,26dvh,233px);padding:7px .38em .53em;gap:.25em}
+.miniCard>img{flex:1;width:100%;max-width:77%}
+.miniCopy strong,.miniCopy small{display:block}
+.miniCopy strong{font:700 1.05em/1.1 var(--serif)}
+.miniCopy small{font:500 max(12px,.72em)/1.18 var(--sans);color:#74402a;text-wrap:balance;margin-top:.27em;min-height:2.36em}
+.teaRank{position:absolute;display:grid;place-items:center;top:6px;left:6px;width:1.6em;aspect-ratio:1;border-radius:50%;background:#fbe5b4;font-size:.84em}
 .visited .teaRank,.started .teaRank{background:#0c6558;color:#fff5c9}
 .teaRank .ico{width:76%}
-.started{border-color:#228676;box-shadow:0 3px #0c6d61}
-.teaContinue,.voiceChoices button{height:clamp(42px,7.6dvh,59px);font-size:clamp(15px,2.4vw,20px);padding-inline:1em}
-html:lang(bo) .miniCard{font-weight:400;line-height:1.42}
-.soundCheck{text-align:center}
-.soundSample{display:flex;align-items:center;justify-content:center;gap:5%;margin:clamp(8px,2.6dvh,22px) auto}
-.soundSample img{width:min(43%,25dvh,176px);aspect-ratio:1}
-.helloText{display:grid;gap:6px;color:#0c6758;justify-items:center;font-size:clamp(13px,3.9vw,22px)}
-.helloText .tib{line-height:1.2}
-.soundStatus{font-size:clamp(16px,4.3vw,22px)}
-.voiceChoices{display:flex;gap:10px;justify-content:center;margin:1em 0 .4em}
-.soundAdvice{max-width:350px;margin:18px auto 0;font-size:clamp(13px,2.3vw,16px);line-height:1.32;color:#734225;font-weight:500}
-.voiceBars{display:flex;align-items:center;justify-content:center;gap:.19em;height:2.6em}
-.voiceBars i{width:.23em;height:calc(var(--n)*.42em);border-radius:1em;background:#198572}
-[data-voice=playing] .voiceBars i{animation:speakBars .4s ease-in-out var(--offset) infinite alternate}
-@keyframes speakBars{from{scale:1 .27}to{scale:1 1.17}}
-@media(max-width:620px) and (min-height:471px){
- .teaGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}
- .miniCard{height:min(18.9dvh,160px);font-size:clamp(13px,3.66vw,19px)}
- .teaContinue{font-size:clamp(13px,3.83vw,18px);padding-inline:.8em}
+.teaContinue{height:clamp(42px,7.6dvh,59px);font-size:clamp(15px,2.4vw,20px);padding-inline:1em}
+html:lang(bo) .miniCopy strong,html:lang(bo) .miniCopy small{font-weight:400;line-height:1.45}
+html:lang(bo) .miniCopy small{min-height:auto;font-size:.9em}
+@media(max-aspect-ratio:6/5){
+ .menuGrid{height:38cqh;width:90cqw;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.05cqh 3.6cqw;bottom:max(3.1cqh,var(--btm))}
+ .entryTile{font-size:clamp(14px,min(4.36cqw,2.77cqh),32px);padding:.42em .13em .61em}
+ .entryTile small{font-size:max(12px,.73em)}
+ .opening{background-position:50% -5dvh;background-color:#663622}
+ .opening .lobbyHead{top:max(3.4cqh,var(--top))}
+ .opening .weather,.opening .steam,.opening .beacon{translate:0 -5cqh}
+ .opening .lobbyHead h1{top:auto}
+ .levelPanel{width:93.5cqw;bottom:max(2.5cqh,var(--btm));padding:2.05cqh 3.35cqw 1.8cqh}
+ .levelPanel h2{font-size:clamp(16px,min(5.52cqw,3.48cqh),40px)}
+ .levelPanel .levelChoices{grid-template-columns:1fr;gap:1.34cqh;margin:1.4cqh 0 1.85cqh}
+ .levelPanel .levelChoice{height:clamp(66px,10.85cqh,148px);padding:.22em .48em;gap:2.25cqw;flex-direction:row;text-align:left;font-size:clamp(14px,min(4.16cqw,2.45cqh),26px)}
+ .levelPanel .levelIcon{width:min(14.4cqw,7.2cqh)}
+ .levelPanel .levelCopy{flex:1}
+ .levelPanel .levelChoice>.ico{position:static}
+ .levelPanel .levelCopy strong,.levelPanel .levelCopy small{text-wrap:pretty}
+ .levelPanel .levelCopy small{font-size:max(12px,.84em);margin-top:.24em}
+ .levelPanel .levelNote{font-size:clamp(12px,min(3.8cqw,2.16cqh),24px);gap:0;justify-content:center;padding-inline:2cqw}
+ .levelPanel .levelNote span{max-width:93%}
+ .opening .lobbyHead h1{font-size:clamp(22px,min(8.2cqw,4.4cqh),54px)}
 }
-@media(max-width:455px){
- .voiceChoices button{font-size:clamp(13px,3.85vw,16px);padding-inline:.72em;gap:.32em}
- .soundCheck{padding:21px 12px}
+@media(max-width:620px) and (min-height:471px){
+ .teaGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5dvh 2.3vw;margin:1.8dvh 0 2.1dvh}
+ .miniCard{height:min(19.6dvh,205px);font-size:clamp(13px,4.13vw,19px);padding:5px .28em .46em}
+ .miniCopy small{min-height:2.36em;font-size:clamp(12px,3.29vw,15px)}
+ .teaContinue{font-size:clamp(13px,3.83vw,18px);padding-inline:.8em}
+ .teaPicker h2{font-size:clamp(19px,5.86vw,28px)}
+ .selectMode .levelChoice{padding:8px 6px;gap:7px}
+ .selectMode .levelCopy small{font-size:max(12px,.83em)}
+}
+@media(min-aspect-ratio:6/5) and (max-height:520px){
+ .menuGrid{height:28cqh;width:95cqw;bottom:3cqh;gap:1.2cqw}
+ .entryTile{padding:.34em .1em .52em;font-size:clamp(12px,min(2.22cqw,3.72cqh),19px);gap:.06em}
+ .entryTile:before,.entryTile:after{display:none}
+ .entryTile small{font-size:max(10px,.72em)}
+ .levelPanel{bottom:3cqh;width:96cqw;padding:2.5cqh 1.9cqw}
+ .levelPanel .levelChoice{height:25cqh;padding:.42em;font-size:clamp(11.6px,3.51cqh,16px);gap:.32em}
+ .levelPanel .levelChoice>.ico{top:.3em;right:.35em}
+ .levelPanel .levelNote{font-size:clamp(11.5px,3.4cqh,15px)}
+ .levelPanel .levelChoice small{font-size:max(10px,.82em);margin-top:.22em}
+ .levelPanel .levelChoice strong{font-size:1.02em}
+ .levelPanel .levelChoice{height:26cqh}
+ .levelPanel .levelChoices{margin:1.3cqh 0 1.65cqh}
+ .opening .levelPanel h2{font-size:clamp(17px,5cqh,22px)}
+ .levelIcon{width:8cqh}
 }
 @media(max-height:470px){
- .teaPicker,.soundCheck{padding:12px 16px}
- .teaPicker h2,.soundCheck h2{font-size:22px}
+ .teaPicker,.selectMode{padding:12px 16px}
+ .teaPicker h2,.selectMode h2{font-size:21px}
  .teaGrid{gap:9px;margin:11px 0 13px}
- .miniCard{height:23dvh;font-size:13px;padding:3px 4px 7px;gap:1px}
- .teaContinue,.voiceChoices button{height:38px}
- .soundSample{margin:4px auto}
- .soundAdvice{margin:9px auto 0;max-width:none;font-size:13px}
- .voiceChoices{margin:8px 0}
- .helloText,.soundStatus{font-size:16px}
+ .miniCard{height:23dvh;font-size:13px;padding:4px;gap:2px;flex-direction:row}
+ .miniCard>img{width:27%;max-width:56px;flex:none}
+ .miniCopy small{font-size:10.7px;min-height:auto}
+ .teaRank{display:none}
+ .teaContinue{height:37px}
+ .selectMode .levelChoices{gap:6px;margin:8px 0 10px}
+ .selectMode .levelChoice{min-height:0;padding:4px 10px;gap:9px;font-size:15px}
+ .selectMode .levelIcon{width:37px}
+ .selectMode .levelCopy small{font-size:12px;margin-top:2px}
+ .selectMode .levelNote,.selectMode .levelHelp{font-size:12px}
 }
-@media(prefers-reduced-motion:reduce){[data-voice] .voiceBars i{animation:none}}
+@media(prefers-reduced-motion:reduce){.levelChoice,.miniCard,.entryTile{transition:none}}
+
+@media(max-aspect-ratio:6/5) and (max-height:720px){
+ .opening{background-position:50% -8dvh}
+ .levelPanel .levelChoice{height:clamp(65px,11.3cqh,82px)}
+ .levelPanel .levelChoice strong{font-size:1em;line-height:1.07}
+ .levelPanel .levelCopy small{line-height:1.1}
+ .levelPanel .levelIcon{width:min(12cqw,6.62cqh)}
+ .levelPanel .levelChoice>.ico{width:.82em}
+}
+@media(max-width:352px){
+ .levelPanel .levelChoice{padding:.22em .46em}
+ .levelPanel .levelNote{padding:0}
+ .levelPanel .levelChoice:not(.chosen)>.ico{display:none}
+ .levelPanel .levelCopy strong{font-size:13.8px}
+ .miniCard{height:20.2dvh}
+ .teaPicker h2:before,.teaPicker h2:after{display:none}
+}
 </style>
 </head>
 <body>
@@ -1740,9 +1820,9 @@ function notice(message){
  const p=$('#notice');p.textContent=message;p.classList.add('show')
  clearTimeout(noticeId);noticeId=setTimeout(()=>p.classList.remove('show'),1850)
 }
-let page='hall', rid=-1, ses=null, hint=false, sample='', busy=false, nextTimer=0, route=null, overlay=null
+let page='entry', rid=-1, ses=null, hint=false, sample='', busy=false, nextTimer=0, overlay=null
 function topMode(){
- return btn('modes',ico(modes[store.mode][0])+'<span>'+modes[store.mode][2]+'</span>'+ico('chevron'),'mode pill',tr('Сменить режим','བྱེད་ཐབས།'))
+ return btn('modes',ico(modes[store.mode][0])+'<span>'+modes[store.mode][2]+'</span>'+ico('chevron'),'mode pill',tr('Сменить уровень','བྱེད་ཐབས།'))
 }
 const bookButton=()=>btn('book',ico('book'),'disc book',tr('Словарик','ཚིག་མཛོད།'))
 const homeButton=()=>btn('home',ico('home'),'disc',tr('В чайную','ཇ་ཁང་།'))
@@ -1761,18 +1841,9 @@ function modal(title,contents,kind){
  popup.scrollTop=0
 }
 function closeModal(){
- if(overlay==='soundCheck'){clearTimeout(testTimer);delete popup.dataset.voice}
  overlay=null
  if(popup.open)popup.close()
  popup.innerHTML='';stop()
-}
-function modesModal(){
- stop()
- modal(tr('Как будем играть?','བྱེད་ཐབས་འདེམས་རོགས།'),
-   '<div class="modeList">'+modes.map((m,i)=>btn('set-mode',
-    '<b>'+ico(m[0])+'</b><span><strong>'+tr(m[1],m[4])+'</strong>'+(bo()?'':'<small>'+m[3]+'</small>')+'</span>'+ico(store.chosen&&store.mode===i?'tick':'next'),
-    'modeRow'+(store.chosen&&store.mode===i?' chosen':''),'',i)).join('')+
-    '</div><p class="smallnote">'+ico('paw')+tr('Подсказка есть в каждой игре. Режим можно сменить в любой момент.','རོགས་རམ།')+'</p>', 'selectMode')
 }
 const groups=[
  ['Напитки','བཏུང་བ།',rooms[0].words],['Еда','ཁ་ལག',rooms[1].words.concat(rooms[3].words)],
@@ -1795,72 +1866,58 @@ function nextRoom(){
  const j=rooms.findIndex((r,i)=>!store.won.includes(i))
  return j<0?0:j
 }
-// The greeting is a real, local speech sample. Audio permission does not imply
-// the user can hear the output. Only the learner can confirm that.
-let soundConfirmed=false,testTimer=0
-const soundTestTitle=()=>tr('Проверить звук','སྒྲ་ཚོད་ལྟ།')
+// Use the same visual cues at the entrance and on the upper-right switch.
 const miniGamesTitle=()=>tr('Игры в чайной','ཇ་ཁང་གི་རྩེད་མོ།')
-function testState(state){
- if(state!=='playing')clearTimeout(testTimer)
- if(!popup.open||overlay!=='soundCheck')return
- const yes=$('[data-do="test-yes"]',popup)
- const text=$('.soundStatus',popup)
- popup.dataset.voice=state
- yes.disabled=state!=='finished'
- text.textContent=state==='finished'?tr('Слышно приветствие?','གོ་སོང་ངས།'):
-  state==='retry'?tr('Не удалось проиграть запись. Нажми «Ещё раз».','སླར་ཡང་ཉོན།'):
-  state==='playing'?tr('Шошо здоровается…','ཉོན།'):tr('Включаю запись…','ཉོན།')
+const levelTitle=()=>tr('Выбери свой уровень','བྱེད་ཐབས་འདེམས་རོགས།')
+const levelNote=()=>'<p class="levelNote">'+ico('next')+'<span>'+tr('Уровень всегда можно сменить в правом верхнем углу.','གཡས་ཀྱི་སྟེང་ཟུར་ནས་ནམ་ཡིན་ཡང་བརྗེ་ཆོག')+'</span></p>'
+const hallDecor=()=>'<div class="weather" aria-hidden="true"></div><div class="steam" aria-hidden="true"><i></i><i></i><i></i></div><div class="beacon"></div>'
+const sign=()=>'<h1><i></i>'+document.title+'<i></i></h1>'
+function levelChoices(){
+ const details=['Слушай и выбирай картинки.','Текст, озвучка и перевод.','Всё только на тибетском.']
+ const emblems=['medEar','medBook','medDay']
+ return '<div class="levelChoices">'+modes.map((m,i)=>{
+  const selected=store.chosen&&store.mode===i
+  const title=tr(m[1],m[4])
+  return btn('set-mode','<span class="levelIcon">'+pic(emblems[i])+'</span><span class="levelCopy"><strong>'+title+'</strong>'+
+   (bo()?'':'<small>'+details[i]+'</small>')+'</span>'+ico(selected?'tick':'next'),
+   'levelChoice'+(selected?' chosen':''),'',i)
+ }).join('')+'</div>'
 }
-function testVoice(){
- if(overlay!=='soundCheck'){
-  const phrase=(withLetters()?tib(W.hello.bo):'')+(store.mode===1?'<small>Здравствуйте!</small>':'')
-  modal(soundTestTitle(),'<div class="soundSample">'+pic('cat')+'<div class="helloText">'+
-   '<span class="voiceBars" aria-hidden="true">'+[1,2,4,3,6,4,2,5,3,2,1].map((h,i)=>'<i style="--n:'+h+';--offset:-'+i*71+'ms"></i>').join('')+'</span>'+phrase+'</div></div>'+
-   '<p role="status" class="soundStatus"></p><div class="voiceChoices">'+
-   btn('sound-test',ico('replay')+tr('Ещё раз','སླར་ཡང་ཉོན།'),'sun')+
-   btn('test-yes',ico('tick')+tr('Да, слышно','གོ་སོང་།'),'jade','','',true)+'</div>'+
-   (bo()?'':'<p class="soundAdvice">Если тихо, проверь громкость устройства и звук во вкладке.</p>'),'soundCheck')
- }
- testState('starting')
- const signal=state=>{
-  if(!popup.open||overlay!=='soundCheck')return
-  testState(state)
- }
- speak(['hello'],1,()=>signal('playing'),ok=>signal(ok?'finished':'retry'))
- const ticket=generation
- testTimer=setTimeout(()=>{
-  if(overlay==='soundCheck'&&ticket===generation&&popup.dataset.voice!=='finished'){stop();testState('retry')}
- },6000)
+function entrance(){
+ game.innerHTML='<div class="stage opening">'+hallDecor()+'<header class="lobbyHead">'+sign()+'</header>'+
+ '<section class="levelPanel" aria-labelledby="level-title"><h2 id="level-title">'+levelTitle()+'</h2>'+levelChoices()+levelNote()+'</section></div>'
+}
+function modesModal(){
+ stop()
+ modal(levelTitle(),levelChoices()+levelNote()+'<p class="levelHelp">'+ico('paw')+tr('Подсказка есть в каждой игре.','རོགས་རམ།')+'</p>','selectMode')
 }
 function teaGames(){
  stop()
  const next=nextRoom()
+ const captions=['Послушай гостя и выбери напиток.','Подбери картинку к слову в баночке.','Поставь на стол нужную посуду.','Запомни поднос и верни пропажу.','Послушай число и отсчитай момо.','Собери заказ на подносе по порядку.']
  const cells=rooms.map((r,i)=>{
   const completed=store.won.includes(i),active=!!store.sessions[i]
   const badge=active?ico('replay'):completed?ico('tick'):num(i+1)
-  return btn('room','<b class="teaRank">'+badge+'</b>'+pic(r.host)+'<span>'+roomName(i)+'</span>','miniCard'+(completed?' visited':'')+(active?' started':''),roomName(i),i)
+  const desc=tr(captions[i],i===3?'པར་ལ་ལྟོས།':i===4?'གྲངས་ཀ':r.act)
+  return btn('room','<b class="teaRank">'+badge+'</b>'+pic(r.host)+'<span class="miniCopy"><strong>'+roomName(i)+'</strong><small>'+desc+'</small></span>','miniCard'+(completed?' visited':'')+(active?' started':''),'',i)
  }).join('')
  const label=store.sessions[next]?tr('Продолжить','མུ་མཐུད།'):store.won.length===6?tr('Ещё раз','སླར་ཡང་།'):tr('Играть','རྩེད་མོ།')
  modal(miniGamesTitle(),'<div class="teaGrid">'+cells+'</div>'+
   btn('room',ico('paw')+label+' · '+roomName(next)+ico('next'),'jade teaContinue',label+' · '+roomName(next),next),'teaPicker')
 }
 function hall(){
- const check=soundConfirmed?tr('Звук проверен','གོ་སོང་།'):soundTestTitle()
- const tile=(action,icon,title)=>btn(action,'<span class="entryArt">'+pic(icon)+
-  (action==='letters'?(withLetters()?tib('ཀ'):ico('learn')):'')+'</span><strong>'+title+'</strong>','entryTile',title)
- game.innerHTML='<div class="stage welcome">'+
-   '<div class="weather" aria-hidden="true"></div><div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>'+
-   '<div class="beacon"></div><header class="lobbyHead"><div>'+topMode()+'</div><h1><i></i>'+document.title+'<i></i></h1><div>'+
-    btn('album',ico('album')+'<span>'+num(store.won.length)+'/'+num(6)+'</span>','pill awards',tr('Альбом гостей','མགྲོན་པོ།'))+bookButton()+'</div></header>'+
+ const tile=(action,icon,title,desc)=>btn(action,'<span class="entryArt">'+pic(icon)+
+  (action==='letters'?(withLetters()?tib('ཀ'):ico('learn')):'')+'</span><strong>'+title+'</strong><small>'+desc+'</small>','entryTile')
+ game.innerHTML='<div class="stage welcome">'+hallDecor()+
+   '<header class="lobbyHead"><div>'+
+    btn('album',ico('album')+'<span>'+num(store.won.length)+'/'+num(6)+'</span>','pill awards',tr('Альбом гостей','མགྲོན་པོ།'))+bookButton()+'</div>'+sign()+'<div>'+topMode()+'</div></header>'+
     btn('hello','','hostess',tr('Поздороваться с Шошо','བཀྲ་ཤིས་བདེ་ལེགས།'))+
-    '<div id="salute"></div><div class="welcomeActions">'+
-    btn('sound-test',ico('sound')+'<span>'+check+'</span>'+(soundConfirmed?ico('tick'):''),'jade testSound',check)+
-    '<nav class="menuGrid" aria-label="'+document.title+'">'+
-    tile('mini-games','tea',miniGamesTitle())+
-    tile('letters','blackboard',tr('Буквы и слоги','ཡི་གེ་དང་ཚེག་བར།'))+
-    tile('kitchen','steamer',tr('Кухня','ཐབ་ཚང་།'))+
-    tile('restaurant','rBell',tr('Ресторанчик','ཟ་ཁང་།'))+
-    '</nav></div></div>'
+    '<div id="salute"></div><nav class="menuGrid" aria-label="'+document.title+'">'+
+    tile('mini-games','tea',miniGamesTitle(),tr('6 игр с гостями','རྩེད་མོ་༦'))+
+    tile('letters','blackboard',tr('Буквы и слоги','ཡི་གེ་དང་ཚེག་བར།'),tr('21 урок чтения','སློབ་ཚན་༢༡'))+
+    tile('kitchen','steamer',tr('Кухня','ཐབ་ཚང་།'),tr('4 рецепта момо','མོག་མོག་སྣ་ཁ་༤'))+
+    tile('restaurant','rBell',tr('Ресторанчик','ཟ་ཁང་།'),tr('100 заказов','མགྲོན་པོ་༡༠༠'))+
+    '</nav></div>'
 }
 
 /* A session holds both the order and the shuffled positions. A language switch
@@ -1921,7 +1978,7 @@ function mascot(){
 }
 function queue(list=goal()){speak(list)}
 function openRoom(i){
- rid=i;route=null;hint=false;sample=rooms[i].words[0];busy=false;stop()
+ rid=i;hint=false;sample=rooms[i].words[0];busy=false;stop()
  ses=store.sessions[i]||null
  page=ses?'play':'intro'
  render()
@@ -1936,7 +1993,7 @@ function begin(){
 }
 function lobby(){
  clearTimeout(nextTimer);stop();busy=false;hint=false;page='hall'
- rid=-1;ses=null;route=null;fx.innerHTML=''
+ rid=-1;ses=null;fx.innerHTML=''
  render()
 }
 function speech(){
@@ -1962,7 +2019,7 @@ function taskHead(){
  const total=rooms[rid].total
  return '<header class="gameHead">'+homeButton()+'<div class="gameName"><h2>'+roomName(rid)+'</h2>'+
   (page==='play'?'<span class="track"><i style="width:'+pct()+'%"></i></span><small>'+num(ses.step)+' / '+num(total)+'</small>':'')+'</div>'+
-  '<div class="opts">'+topMode()+bookButton()+'</div></header>'
+  '<div class="opts">'+bookButton()+topMode()+'</div></header>'
 }
 function artBtn(k,action,cls='',content='',off=false){
  return btn(action,pic(k)+content,'piece '+cls,label(k),k,off)
@@ -2049,7 +2106,8 @@ function finish(){
 function render(){
  syncLanguage()
  document.body.dataset.page=page
- if(['shelves','lesson','round','prize'].includes(page))renderReading()
+ if(page==='entry')entrance()
+ else if(['shelves','lesson','round','prize'].includes(page))renderReading()
  else if(kitchenOpen())kitchenRender()
  else if(page==='restaurant')restaurantRender()
  else if(page==='hall')hall()
@@ -2156,13 +2214,13 @@ function hello(){
  clearTimeout(salutation);salutation=setTimeout(()=>box.classList.remove('open'),2200)
 }
 function chooseMode(n){
- const intended=route
- route=null;closeModal()
+ const first=page==='entry'
+ closeModal()
  store.mode=n;store.chosen=true;save()
- if(intended==='letters')return shelves()
- if(intended==='kitchen')return openKitchen()
- if(intended==='restaurant')return openRestaurant()
- if(intended!==null)return openRoom(intended)
+ if(first){
+  page='hall';render();hello()
+  return
+ }
  render()
  if(page==='lesson'||page==='round')readOut()
  if(kitchenOpen())kitchenSpeak()
@@ -2174,39 +2232,34 @@ function chooseMode(n){
 function click(action,v,node){
  if(busy&&action!=='home')return
  if(action==='restaurant'){
-  if(!store.chosen){route='restaurant';modesModal()}else openRestaurant()
+  openRestaurant()
   return
  }
  if(page==='restaurant'&&(action.startsWith('rest-')||action==='hint'))return restaurantAction(action,v,node)
  if(action==='kitchen'){
-  if(!store.chosen){route='kitchen';modesModal()}else openKitchen()
+  openKitchen()
   return
  }
  if(action.startsWith('chef-')||(action==='hint'&&kitchenOpen())){kitchenClick(action,v,node);return}
  if(action==='letters'){
-  if(!store.chosen){route='letters';modesModal()}else shelves()
+  shelves()
   return
  }
  if(action==='guide'){speak(['inst'+v]);return}
  if(action.startsWith('letter-')||(action==='hint'&&isReading())){readingAction(action,v,node);return}
  switch(action){
   case 'home':lobby();break
-  case 'sound-test':testVoice();break
-  case 'test-yes':
-   if(overlay!=='soundCheck'||node.disabled)return
-   soundConfirmed=true;closeModal();render();$('.testSound')?.focus({preventScroll:true});break
   case 'mini-games':teaGames();break
   case 'room':
    if(overlay==='teaPicker')closeModal()
-   if(!store.chosen){route=+v;modesModal()}
-   else openRoom(+v)
+   openRoom(+v)
    break
-  case 'visit':closeModal();if(!store.chosen){route=+v;modesModal()}else openRoom(+v);break
+  case 'visit':closeModal();openRoom(+v);break
   case 'again':openRoom(rid);break
   case 'hello':hello();break
-  case 'modes':route=null;modesModal();break
+  case 'modes':modesModal();break
   case 'set-mode':chooseMode(+v);break
-  case 'close':route=null;closeModal();break
+  case 'close':closeModal();break
   case 'album':album();break
   case 'book':book();break
   case 'say':
@@ -2242,16 +2295,16 @@ document.addEventListener('click',e=>{
    }
  }
 })
-popup.addEventListener('cancel',e=>{e.preventDefault();route=null;closeModal()})
+popup.addEventListener('cancel',e=>{e.preventDefault();closeModal()})
 popup.addEventListener('click',e=>{
  if(e.target===popup){
   const box=popup.getBoundingClientRect()
-  if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom){route=null;closeModal()}
+  if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom){closeModal()}
  }
 })
 document.addEventListener('keydown',e=>{
  if(popup.open)return
- if(e.key==='Escape' && page!=='hall'){lobby();return}
+ if(e.key==='Escape' && !['hall','entry'].includes(page)){lobby();return}
  if(busy||!['intro','play','lesson','round','cook','service','recipes','prep','restaurant'].includes(page))return
  if(e.key==='?'||e.key==='h'||e.key==='р')$('.help')?.click()
  if(e.key===' '&&document.activeElement===document.body){e.preventDefault();if(page==='restaurant')rListen();else if(kitchenOpen())kitchenSpeak();else $('.speech')?.click()}
@@ -2279,7 +2332,7 @@ function voicePrompt(text,voice){
  return btn('guide',ico('sound')+'<span>'+text+'</span>','instruction spoken',tr('Послушать задание по-тибетски','ཉོན།'),voice)
 }
 function shelves(){
- stop();hint=false;busy=false;route=null;rid=-1;ses=null;page='shelves';feedback=''
+ stop();hint=false;busy=false;rid=-1;ses=null;page='shelves';feedback=''
  render()
 }
 function rowTitle(i){
@@ -2289,7 +2342,7 @@ function rowTitle(i){
 function shelfHeader(){
  return '<header class="gameHead">'+homeButton()+
   '<div class="gameName"><h2>'+tr('Буквы и слоги','ཡི་གེ་དང་ཚེག་བར།')+'</h2><small>'+num(reading.passed.length)+' / '+num(L.length)+'</small></div>'+
-  '<div class="opts">'+topMode()+bookButton()+'</div></header>'
+  '<div class="opts">'+bookButton()+topMode()+'</div></header>'
 }
 function shelf(){
  let group=shelfGroups[section]
@@ -2348,7 +2401,7 @@ function readHeader(){
  const r=currentSet()
  return '<header class="gameHead">'+btn('letter-back',ico('undo'),'disc',tr('К урокам','ཕྱིར་ལོག'))+
   '<div class="gameName"><h2>'+formTitle(section)+'</h2><small>'+num(page==='lesson'?r.ids.indexOf(sample)+1:current.step+1)+' / '+num(r.ids.length)+'</small></div>'+
-  '<div class="opts">'+topMode()+bookButton()+'</div></header>'
+  '<div class="opts">'+bookButton()+topMode()+'</div></header>'
 }
 function joinedParts(id){
  const [a,b]=parts(id)
@@ -2522,7 +2575,7 @@ function guestPhrases(){
  return '<h3>'+tr('Что нужно?','ག་རེ་དགོས།')+'</h3><div class="wordGrid">'+kitchenLine('sWant',ico('tick'))+kitchenLine('sNo',ico('close'))+'</div><h3>'+tr('Фразы гостей','མགྲོན་པོའི་སྐད་ཆ།')+'</h3><div class="orderLines">'+serviceRows.map(([k,_,a])=>kitchenLine(k,pic(a))).join('')+'</div>'
 }
 function openKitchen(){
- stop();route=null;ses=null;rid=-1;busy=false;page='recipes';hint=false;turn=null;bookFocus='';bookPart=0
+ stop();ses=null;rid=-1;busy=false;page='recipes';hint=false;turn=null;bookFocus='';bookPart=0
  render();kitchenSpeak()
 }
 function kitchenSpeak(){
@@ -2535,7 +2588,7 @@ function chefHeader(){
  const onBook=page==='recipes', title=onBook?recipeName():page==='cook'?tr('Момо','མོག་མོག'):guestName()
  const tick=onBook?'':'<small>'+num(turn.step+1)+' / '+num(runRows().length)+'</small>'
  return '<header class="gameHead">'+(onBook?homeButton():btn('chef-book',ico('undo'),'disc',recipeName()))+
-  '<div class="gameName"><h2>'+title+'</h2>'+(page==='cook'&&moment()[0]==='cookShape'?pic(activeRecipe().ingredient):'')+tick+'</div><div class="opts">'+topMode()+bookButton()+'</div></header>'
+  '<div class="gameName"><h2>'+title+'</h2>'+(page==='cook'&&moment()[0]==='cookShape'?pic(activeRecipe().ingredient):'')+tick+'</div><div class="opts">'+bookButton()+topMode()+'</div></header>'
 }
 function recipeBook(){
  const r=activeRecipe()
@@ -2787,7 +2840,7 @@ function studyBoard(){
   (bo()?'':'<small>'+prepGloss(key,id)+'</small>')+'</span><i>'+ico('sound')+ico('tick')+'</i>','prepTile'+(seen.includes(i)?' heard':''),bo()?W[id].bo:prepGloss(key,id),i)).join('')
  const listen=btn('chef-all',ico('headphones')+tr('По словам','ཚིག་རེ་རེ་ཉོན།')+'<b class="prepCount">'+num(seen.length)+' / '+num(ids.length)+'</b>','prepListen',tr('Послушать все слова','ཚིག་རེ་རེ་ཉོན།'))
  const next=btn('chef-forward',tr(end?'Готовить':'Дальше',end?'བཟོ་བ།':'མུ་མཐུད།')+ico(end?'serve':'next'),'jade')
- const top='<header class="gameHead">'+btn('chef-book',ico('undo'),'disc',recipeName())+'<div class="gameName"><h2>'+studyTitle()+'</h2><small>'+num(p.at+1)+' / '+num(studyList().length)+'</small></div><div class="opts">'+topMode()+bookButton()+'</div></header>'
+ const top='<header class="gameHead">'+btn('chef-book',ico('undo'),'disc',recipeName())+'<div class="gameName"><h2>'+studyTitle()+'</h2><small>'+num(p.at+1)+' / '+num(studyList().length)+'</small></div><div class="opts">'+bookButton()+topMode()+'</div></header>'
  game.innerHTML='<div class="tableScene kitchen prepRoom">'+top+'<section class="prepBody"><div class="prepHeading">'+title+
   btn('chef-direct',cookNow()+ico('next'),'prepSkip',cookNow())+'</div><div class="prepPaper">'+main+
   '<section class="prepSide">'+listen+'<div class="prepCards count'+ids.length+'">'+cards+'</div></section></div></section>'+
@@ -3281,12 +3334,7 @@ function restaurantAction(action,v,node){
 }
 
 
-document.addEventListener('visibilitychange',()=>{
- if(document.hidden){
-  stop()
-  if(overlay==='soundCheck'&&popup.dataset.voice!=='finished')testState('retry')
- }
-})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
 render()
 })()
 
