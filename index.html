@@ -2010,6 +2010,7 @@ html:lang(bo) .gBagAmount,html:lang(bo) .gShopper strong{line-height:1.45;font-w
 @keyframes gFold{0%{transform:translate(0,0) scale(1)}42%{transform:translate(var(--shift),-3%) scale(.66)}83%{transform:translate(var(--shift),4%) scale(.66)}100%{transform:translate(var(--shift),1%) scale(.66)}}
 @keyframes gLift{0%{translate:0 42%;scale:.7;opacity:0}72%{translate:0 -2%;scale:1.025;opacity:1}100%{translate:0 0;scale:1;opacity:1}}
 
+.gLead .gRetry{color:#9e2a18}
 </style>
 </head>
 <body>
@@ -4033,7 +4034,7 @@ function gardenPlay(){
  const k=gardenKey(),s=gRun(),done=s.phase==='ok'
  const count=marketOrders[k]&&(s.phase==='count'||done)
  const options=count?gardenCount(k):'<div class="gAnswers" style="--cols:'+s.options.length+'">'+s.options.map(v=>gOption(k,v)).join('')+'</div>'
- const lead='<div class="gLead"><span>'+gInstruction(k)+'</span><b>'+gSpan(s.i+1,s.order.length)+'</b></div>'
+ const lead='<div class="gLead"><span'+(count&&!done&&market==='shop'?' role="status"':'')+'>'+gInstruction(k)+'</span><b>'+gSpan(s.i+1,s.order.length)+'</b></div>'
  const action=done?btn('garden-next',gNextLabel()+ico('next'),'jade'):count?btn('garden-check',tr('Проверить','ཞིབ་བཤེར།'),'jade'):gReplayWord()
  const review=btn('garden-study',ico('learn'),'disc',tr('Повторить слова','བསྐྱར་སྦྱོང་།'))
  return gardenHero(k)+'<section class="gBoard'+(done?' gSuccess':'')+'">'+lead+options+
@@ -4054,7 +4055,12 @@ function gardenRender(){
 }
 function gardenWrong(node){
  node.animate?.([{translate:'0'},{translate:'-5px'},{translate:'5px'},{translate:'0'}],{duration:240})
- notice(tr('Попробуй ещё раз','སླར་ཡང་ཚོད་ལྟོས།'))
+ const message=tr('Попробуй ещё раз','སླར་ཡང་ཚོད་ལྟོས།')
+ const status=game.querySelector('.gBagScene.g-count .gLead [role="status"]')
+ if(status){
+  status.classList.add('gRetry')
+  status.textContent=message
+ }else notice(message)
  stop()
 }
 function gardenCorrect(node){
