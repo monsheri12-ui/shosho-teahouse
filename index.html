@@ -1538,11 +1538,15 @@ html:lang(bo) .levelNote{line-height:1.5}
 html:lang(bo) .entryTile{font-weight:400;line-height:1.36;padding-bottom:.4em}
 html:lang(bo) .entryTile small{font-weight:400;line-height:1.48;font-size:.82em}
 @media (hover:hover){.entryTile:enabled:hover,.miniCard:enabled:hover,.levelChoice:enabled:hover{translate:0 -3px;filter:brightness(1.04);border-color:#157662}}
-/* Six host portraits with short directions. */
-.teaPicker{width:min(94vw,840px);padding:clamp(15px,3vw,29px)}
-.teaGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,17px);margin:clamp(13px,2.45dvh,26px) 0}
-.miniCard{font-size:clamp(15px,min(2.3vw,3dvh),23px);height:clamp(114px,26dvh,233px);padding:7px .38em .53em;gap:.25em}
-.miniCard>img{flex:1;width:100%;max-width:77%}
+/* Six portraits and two recipe games. */
+.teaPicker{width:min(94vw,970px);padding:clamp(15px,3vw,29px)}
+.teaGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.4vw,17px);margin:clamp(13px,2.45dvh,26px) 0}
+.miniCard{font-size:clamp(14px,min(2.02vw,3dvh),22px);height:clamp(106px,26dvh,233px);padding:7px .38em .53em;gap:.25em}
+.miniCard>img{flex:1;width:100%;max-width:75%}
+.teaScore{position:absolute;right:6px;top:6px;border:1px solid #f5d083;border-radius:1.5em;color:#fffbdf;background:#0d665b;padding:.21em .55em;font:700 max(11px,.7em)/1.14 var(--sans)}
+.miniCard[data-do=tea-cook]>img{max-width:63%}
+.miniCard .miniCopy{max-width:100%}
+.teaContinue{max-width:100%}
 .miniCopy strong,.miniCopy small{display:block}
 .miniCopy strong{font:700 1.05em/1.1 var(--serif)}
 .miniCopy small{font:500 max(12px,.72em)/1.18 var(--sans);color:#74402a;text-wrap:balance;margin-top:.27em;min-height:2.36em}
@@ -1574,9 +1578,9 @@ html:lang(bo) .miniCopy small{min-height:auto;font-size:.9em}
  .opening .lobbyHead h1{font-size:clamp(22px,min(8.2cqw,4.4cqh),54px)}
 }
 @media(max-width:620px) and (min-height:471px){
- .teaGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5dvh 2.3vw;margin:1.8dvh 0 2.1dvh}
- .miniCard{height:min(19.6dvh,205px);font-size:clamp(13px,4.13vw,19px);padding:5px .28em .46em}
- .miniCopy small{min-height:2.36em;font-size:clamp(12px,3.29vw,15px)}
+ .teaGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.08dvh 2.3vw;margin:1.35dvh 0 1.8dvh}
+ .miniCard{height:clamp(83px,calc(21dvh - 27px),203px);font-size:clamp(13px,4.1vw,19px);padding:5px .16em .39em;gap:.16em}
+ .miniCopy small{min-height:2.36em;font-size:clamp(11px,3.22vw,15px)}
  .teaContinue{font-size:clamp(13px,3.83vw,18px);padding-inline:.8em}
  .teaPicker h2{font-size:clamp(19px,5.86vw,28px)}
  .selectMode .levelChoice{padding:8px 6px;gap:7px}
@@ -1602,8 +1606,8 @@ html:lang(bo) .miniCopy small{min-height:auto;font-size:.9em}
  .teaPicker,.selectMode{padding:12px 16px}
  .teaPicker h2,.selectMode h2{font-size:21px}
  .teaGrid{gap:9px;margin:11px 0 13px}
- .miniCard{height:23dvh;font-size:13px;padding:4px;gap:2px;flex-direction:row}
- .miniCard>img{width:27%;max-width:56px;flex:none}
+ .miniCard{height:24dvh;font-size:clamp(11px,2vw,15px);padding:3px 2px 5px;gap:3px;flex-direction:column}
+ .miniCard>img{width:52%;max-width:68px}
  .miniCopy small{font-size:10.7px;min-height:auto}
  .teaRank{display:none}
  .teaContinue{height:37px}
@@ -1628,8 +1632,26 @@ html:lang(bo) .miniCopy small{min-height:auto;font-size:.9em}
  .levelPanel .levelNote{padding:0}
  .levelPanel .levelChoice:not(.chosen)>.ico{display:none}
  .levelPanel .levelCopy strong{font-size:13.8px}
- .miniCard{height:20.2dvh}
+ .miniCard{font-size:13px}
  .teaPicker h2:before,.teaPicker h2:after{display:none}
+}
+
+@media(max-width:620px) and (min-height:471px){
+ .teaPicker{padding:clamp(11px,2dvh,20px) 3.1vw;max-height:95dvh}
+ .teaScore{font-size:10.5px;top:4px;right:4px;padding:.18em .4em}
+ .teaRank{top:4px;left:4px}
+ .teaPicker .close{top:8px;right:10px;width:31px;height:31px}
+ .teaPicker .miniCopy small{margin-top:.13em}
+ .teaPicker .teaContinue{font-size:clamp(12px,3.64vw,17px);padding-inline:.72em}
+ html:lang(bo) .teaPicker .miniCopy small{line-height:1.42;font-size:.83em}
+}
+@media(max-height:470px) and (min-width:500px){
+ .teaPicker{padding:10px 13px 13px;max-height:96dvh}
+ .teaPicker .close{top:7px;right:10px;width:30px;height:30px}
+ .teaGrid{gap:7px 8px;margin:9px 0 10px}
+ .teaGrid .miniCopy small{margin-top:1px;font-size:clamp(10px,2.95dvh,12px)}
+ .teaScore{right:3px;top:3px;font-size:9px;padding:.12em .33em}
+ .teaPicker .teaContinue{height:33px;font-size:14px}
 }
 
 /* A fifth destination in the tea house and its own outdoor stall. */
@@ -1672,7 +1694,11 @@ html:lang(bo) .miniCopy small{min-height:auto;font-size:.9em}
 .gWelcome{padding:1.8cqh 3.5cqw 2cqh;align-self:center}
 .gWelcome h2{font-size:1.85em;line-height:1.15}
 .gWelcome p{margin-top:.36em;font-size:.92em;color:var(--green)}
-.gTiles{display:grid;grid-template-columns:repeat(4,1fr);gap:min(2cqw,3cqh);width:min(93cqw,146cqh);height:100%;max-height:30cqw}
+.gTiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:min(2cqw,3cqh);width:min(86cqw,86cqh);height:100%;max-height:30cqw}
+.garden.gTea{background:linear-gradient(#30150d49,transparent 47%,#35160922),var(--view) center/cover}
+.gTea .gFace{border-radius:45%}
+.garden .gFace{gap:0;min-width:0;min-height:0}
+
 .gTile{display:flex;flex-direction:column;padding:.75em .45em 1em;gap:.36em}
 .gTile strong{font:700 1.13em/1.22 var(--serif)}
 .gTile small{display:grid;align-content:center;max-width:15em;height:2.48em;color:var(--green);font-size:.83em;line-height:1.22}
@@ -1684,7 +1710,7 @@ html:lang(bo) .miniCopy small{min-height:auto;font-size:.9em}
 .gVoice{width:min(89cqw,122cqh);height:100%;display:flex;justify-content:center;align-items:center;gap:2cqw;padding-top:1cqh}
 .gFace{height:100%;width:min(33cqh,24cqw);display:grid;place-items:center;position:relative;isolation:isolate;filter:drop-shadow(0 .5em .35em #48231561)}
 .gFace>img,.gFace>.gSpice,.gFace>.ico{position:absolute;inset:0;width:100%;height:100%}
-.g-learn .gFace:before{content:"";background:radial-gradient(#fff9df 39%,#ffe5ac);box-shadow:inset 0 0 0 .18em #9f5c21,inset 0 0 0 .27em #ffdc8e,inset 0 0 0 .32em #c68130;border-radius:50%;z-index:-1;width:min(24cqw,29cqh);aspect-ratio:1}
+.g-learn .gFace:before{content:"";position:absolute;inset:0;margin:auto;max-width:100%;background:radial-gradient(#fff9df 39%,#ffe5ac);box-shadow:inset 0 0 0 .18em #9f5c21,inset 0 0 0 .27em #ffdc8e,inset 0 0 0 .32em #c68130;border-radius:50%;z-index:-1;width:min(24cqw,29cqh);aspect-ratio:1}
 .gFace>.gDigit{position:absolute;font:700 min(13cqh,10cqw)/1 var(--serif);color:var(--green)}
 .gTalk{gap:1.15em;padding:1em 1.2em;width:max-content;max-width:min(61cqw,84cqh);min-height:4.3em;line-height:1.28}
 .gText{display:grid;gap:.28em;align-items:center;justify-items:center}
@@ -1755,9 +1781,9 @@ html:lang(bo) .gTalk .tib{font-size:1.4em}
 }
 @media(max-aspect-ratio:6/5){
  .garden{grid-template-rows:auto minmax(0,1fr) 49%;font-size:clamp(14px,min(4.5vw,2.62dvh),23px);--ui:clamp(13px,3.75vw,20px);--uis:clamp(14px,4vw,22px);--button:clamp(36px,min(11vw,6.9dvh),54px)}
- .garden.g-hub{grid-template-rows:auto minmax(0,1fr) 60%}
+ .garden.g-hub{grid-template-rows:auto minmax(0,1fr) 42%;padding-bottom:max(8dvh,var(--btm))}
  .gWelcome{max-width:80cqw;padding:1.6cqh 5cqw 2cqh}
- .gTiles{grid-template-columns:repeat(2,1fr);grid-template-rows:1fr 1fr;gap:2cqh 3cqw;max-height:none}
+ .gTiles{grid-template-rows:1fr;gap:3cqw;width:93cqw;max-height:74cqw}
  .gTile{padding:.68em .3em .75em;gap:.28em}
  .gTile small{font-size:.78em}
  .gTop>div{flex:0 0 auto}
@@ -1810,7 +1836,7 @@ html:lang(bo) .gTalk .tib{font-size:1.4em}
  .gWelcome{padding:1.3cqh 3cqw 1.8cqh}
  .gWelcome h2{font-size:1.48em}
  .garden.g-hub{grid-template-rows:auto minmax(0,1fr) 51%}
- .gTiles{max-height:100%;width:93cqw}
+ .gTiles{max-height:100%;width:min(90cqw,102cqh)}
  .gTile{padding:.4em .25em .68em;gap:.22em}
  .gLearn .gText .tib{padding:0}
  .gLearn .gText{font-size:.94em}
@@ -1852,7 +1878,7 @@ html:lang(bo) .gWeightLink strong{font-weight:400;line-height:1.55}
 html:lang(bo) .gWeightLink small{line-height:1.58;margin-top:0}
 html:lang(bo) .gDisplay{font-weight:400;line-height:1.55}
 @media(max-aspect-ratio:6/5){
- .gWelcome.gWeightLink{width:93cqw;height:min(92%,21cqh);padding:.53em .78em;gap:.25em;grid-template-columns:26% 1fr 16%}
+ .gWelcome.gWeightLink{width:93cqw;height:min(92%,24cqh);padding:.53em .78em;gap:.25em;grid-template-columns:26% 1fr 16%}
  .gWeightLink strong{font-size:1.22em}
  .gWeightLink small{font-size:.85em}
  .gWeightLink b{display:grid;place-items:center;padding:.65em .22em;gap:.2em;line-height:1.15;font-size:.8em}
@@ -1888,7 +1914,7 @@ html:lang(bo) .gDisplay{font-weight:400;line-height:1.55}
  .gWeight .gTalk .gText{gap:.12em}
 }
 @media(min-aspect-ratio:6/5) and (max-height:520px){
- .gWelcome.gWeightLink{font-size:.92em}
+ .gWelcome.gWeightLink{font-size:.92em;width:min(90cqw,102cqh)}
  .gWeight .gTalk{padding:.45em .86em}
  .gWeight .gTalk .tib{font-size:1.24em;line-height:1.4}
  .gWeight .gLearn .gPiece{padding:.12em}
@@ -1917,6 +1943,12 @@ html:lang(bo) .gDisplay{font-weight:400;line-height:1.55}
  .gWeightLink small{font-size:min(3.89cqw,2.13cqh)}
  .gWelcome.gWeightLink{grid-template-columns:23% 1fr 16%;padding-inline:.68em}
 }
+
+.gStepper .gQuantity{color:var(--green);gap:.14em}
+.gStepper .gQuantity .ico{width:.94em}
+.gQuantity:disabled .ico{opacity:.3}
+.gQuantity b{width:auto;min-width:1em}
+html:lang(bo) .gQuantity b{line-height:1.9}
 </style>
 </head>
 <body>
@@ -2131,6 +2163,7 @@ function syncLanguage(){
  document.body.dataset.mode=store.mode
 }
 function modal(title,contents,kind){
+ stop()
  overlay=kind
  if(kind==='lex')contents='<div class="entries">'+contents+'</div>'
  popup.className=kind
@@ -2154,7 +2187,7 @@ function book(){
 }
 function album(){
  stop()
- modal(tr('Гости чайной','ཇ་ཁང་གི་མགྲོན་པོ།'),'<p class="sub">'+tr('За каждую игру — один портрет в альбом.','')+'</p><div class="albumGrid">'+rooms.map((r,i)=>{
+ modal(tr('Гости чайной','ཇ་ཁང་གི་མགྲོན་པོ།'),'<p class="sub">'+tr('Собери портреты гостей в первых шести играх.','')+'</p><div class="albumGrid">'+rooms.map((r,i)=>{
   const won=store.won.includes(i)
   return btn('visit','<span class="portrait">'+pic(r.host)+(won?ico('star'):'')+'</span><span>'+(won?tr(charName[r.host],r.bo):roomName(i))+'</span>','photo '+(won?'won':'waiting'),roomName(i),i)
  }).join('')+'</div><div class="sub">'+num(store.won.length)+' / '+num(6)+'</div>','albumView')
@@ -2190,19 +2223,34 @@ function modesModal(){
  stop()
  modal(levelTitle(),levelChoices()+levelNote()+'<p class="levelHelp">'+ico('paw')+tr('Подсказка есть в каждой игре.','རོགས་རམ།')+'</p>'+voiceCredit(),'selectMode')
 }
+// Six portrait games and two cooking games share one picker. Their saves stay separate.
+const teaCooking=['taste','salad']
 function teaGames(){
  stop()
  const next=nextRoom()
- const captions=['Послушай гостя и выбери напиток.','Подбери картинку к слову в баночке.','Поставь на стол нужную посуду.','Запомни поднос и верни пропажу.','Послушай число и отсчитай момо.','Собери заказ на подносе по порядку.']
- const cells=rooms.map((r,i)=>{
-  const completed=store.won.includes(i),active=!!store.sessions[i]
+ const captions=['Выбери напиток для гостя.','Найди пару к слову.','Подбери посуду.','Верни пропажу на поднос.','Отсчитай момо для барса.','Собери заказ по порядку.']
+ const card=(action,id,i,icon,name,desc,active,completed,progress='')=>{
   const badge=active?ico('replay'):completed?ico('tick'):num(i+1)
-  const desc=tr(captions[i],i===3?'པར་ལ་ལྟོས།':i===4?'གྲངས་ཀ':r.act)
-  return btn('room','<b class="teaRank">'+badge+'</b>'+pic(r.host)+'<span class="miniCopy"><strong>'+roomName(i)+'</strong><small>'+desc+'</small></span>','miniCard'+(completed?' visited':'')+(active?' started':''),'',i)
- }).join('')
- const label=store.sessions[next]?tr('Продолжить','མུ་མཐུད།'):store.won.length===6?tr('Ещё раз','སླར་ཡང་།'):tr('Играть','རྩེད་མོ།')
- modal(miniGamesTitle(),'<div class="teaGrid">'+cells+'</div>'+
-  btn('room',ico('paw')+label+' · '+roomName(next)+ico('next'),'jade teaContinue',label+' · '+roomName(next),next),'teaPicker')
+  return btn(action,'<b class="teaRank">'+badge+'</b>'+progress+pic(icon)+'<span class="miniCopy"><strong>'+name+'</strong><small>'+desc+'</small></span>','miniCard'+(completed?' visited':'')+(active?' started':''),'',id)
+ }
+ const cells=rooms.map((r,i)=>card('room',i,i,r.host,roomName(i),tr(captions[i],i===3?'པར་ལ་ལྟོས།':i===4?'གྲངས་ཀ':r.act),!!store.sessions[i],store.won.includes(i)))
+ const progress=teaCooking.map((t,j)=>{
+  const a=marketTopics[t],sets=store.garden?.lessons||{}
+  const run=sets[gKey(t,store.garden?.at[t]||0)]
+  const total=t==='taste'?marketSeasons.length:G.recipes.length
+  const done=t==='taste'?(run?.done?total:(run?.i||0)+(run?.phase==='ok'?1:0)):G.recipes.filter((_,i)=>sets[gKey(t,i)]?.done).length
+  const active=!!run&&run.phase!=='done'
+  const desc=tr(t==='taste'?'Приправь блюдо по просьбе гостя.':'Приготовь салат по рецепту.',a[3])
+  cells.push(card('tea-cook',t,rooms.length+j,a[4],gTitle(t),desc,active,done===total,'<b class="teaScore">'+gSpan(done,total)+'</b>'))
+  return {t,active,finished:done===total}
+ })
+ const resume=progress.find(p=>p.active&&store.garden?.lastTea===p.t)
+ const cooking=resume||(store.won.length===rooms.length&&!store.sessions[next]&&progress.find(p=>!p.finished))
+ const playing=cooking?cooking.active:store.sessions[next]
+ const label=playing?tr('Продолжить','མུ་མཐུད།'):!cooking&&store.won.length===rooms.length?tr('Ещё раз','སླར་ཡང་།'):tr('Играть','རྩེད་མོ།')
+ const title=label+' · '+(cooking?gTitle(cooking.t):roomName(next))
+ modal(miniGamesTitle(),'<div class="teaGrid">'+cells.join('')+'</div>'+
+  btn(cooking?'tea-cook':'room',ico('paw')+title+ico('next'),'jade teaContinue',title,cooking?cooking.t:next),'teaPicker')
 }
 function hall(){
  const tile=(action,icon,title,desc)=>btn(action,'<span class="entryArt">'+pic(icon)+
@@ -2212,11 +2260,11 @@ function hall(){
     btn('album',ico('album')+'<span>'+num(store.won.length)+'/'+num(6)+'</span>','pill awards',tr('Альбом гостей','མགྲོན་པོ།'))+bookButton()+'</div>'+sign()+'<div>'+topMode()+'</div></header>'+
     btn('hello','','hostess',tr('Поздороваться с Шошо','བཀྲ་ཤིས་བདེ་ལེགས།'))+
     '<div id="salute"></div><nav class="menuGrid" aria-label="'+document.title+'">'+
-    tile('mini-games','tea',miniGamesTitle(),tr('6 игр с гостями','རྩེད་མོ་༦'))+
+    tile('mini-games','tea',miniGamesTitle(),tr('8 мини-игр','རྩེད་མོ་༨'))+
     tile('letters','blackboard',tr('Буквы и слоги','ཡི་གེ་དང་ཚེག་བར།'),tr('21 урок чтения','སློབ་ཚན་༢༡'))+
     tile('kitchen','steamer',tr('Кухня','ཐབ་ཚང་།'),tr('4 рецепта момо','མོག་མོག་སྣ་ཁ་༤'))+
     tile('restaurant','rBell',tr('Ресторанчик','ཟ་ཁང་།'),tr('100 заказов','མགྲོན་པོ་༡༠༠'))+
-    tile('garden','gBasket',tr('Рынок','ཁྲོམ་ར།'),tr('Счёт до 100 и салаты','གྲངས་ཀ་དང་གྲང་ཚལ།'))+
+    tile('garden','gBasket',tr('Рынок','ཁྲོམ་ར།'),tr('Счёт и покупки','གྲངས་ཀ་དང་ཉོ་ཆ།'))+
     '</nav></div>'
 }
 
@@ -2278,18 +2326,16 @@ function mascot(){
 }
 function queue(list=goal()){speak(list)}
 function openRoom(i){
+ if(store.garden?.lastTea){delete store.garden.lastTea;save()}
  rid=i;hint=false;sample=rooms[i].words[0];busy=false;stop()
  ses=store.sessions[i]||null
  page=ses?'play':'intro'
  render()
- if(ses?.look)chime([570,760])
- else queue()
 }
 function begin(){
  if(busy)return
- ses=newSession(rid);store.last=rid;store.sessions[rid]=ses;save()
+ stop();ses=newSession(rid);store.last=rid;store.sessions[rid]=ses;save()
  page='play';hint=false;render()
- if(ses.look)chime([510,660]);else queue()
 }
 function lobby(){
  clearTimeout(nextTimer);stop();busy=false;hint=false;page='hall'
@@ -2305,7 +2351,7 @@ function speech(){
     (store.mode===1&&hint?'<span class="gloss">'+W[k].ru+'</span>':'')+'</span>').join('<span class="between"></span>')
  const dots=mem?ico('eye'):('<span class="voicePulse">'+ico('sound')+'</span>')
  return btn('listen',dots+((!mem && (withLetters()||canshow))?'<span class="ticketwords">'+text+'</span>':
-     '<span class="relisten">'+(mem?tr('Запомни','ཡིད་ལ་ཟུངས།'):tr('Послушать ещё',''))+'</span>'),
+     '<span class="relisten">'+(mem?tr('Запомни','ཡིད་ལ་ཟུངས།'):tr('Послушать',''))+'</span>'),
     'speech'+(list.length>1?' many':'')+(hint?' clue':'')+(canshow?' shown':''),mem?tr('Послушать все слова','ཉོན།'):tr('Повторить','སླར་ཡང་ཉོན།'))
 }
 function prompt(){
@@ -2399,7 +2445,7 @@ function finish(){
    '<div class="ribbon">'+ico('star')+ico('star')+ico('star')+'</div>'+
    '<h2>'+tr(all?'Все гости в сборе!':'Спасибо, Шошо!','ཐུགས་རྗེ་ཆེ།')+'</h2>'+
    (all?'<div class="party">'+rooms.map(g=>pic(g.host)).join('')+'</div>':'<div class="photo won"><span class="portrait">'+pic(r.host)+ico('star')+'</span><span>'+tr(charName[r.host],r.bo)+'</span></div>')+
-   '<p>'+tr(all?'Альбом заполнен. Все шесть игр пройдены!':'Портрет в альбоме','མགྲོན་པོ།')+' &nbsp; '+num(store.won.length)+' / '+num(6)+'</p>'+
+   '<p>'+tr(all?'Все шесть портретов в альбоме!':'Портрет в альбоме','མགྲོན་པོ།')+' &nbsp; '+num(store.won.length)+' / '+num(6)+'</p>'+
    '<div class="actions">'+btn('again',ico('replay'),'disc',tr('Играть ещё раз','སླར་ཡང་།'))+
    (all?btn('album',ico('album')+tr('Альбом','མགྲོན་པོ།'),'jade'):btn('room',tr('Дальше','མུ་མཐུད།')+ico('next'),'jade','',nextRoom()))+'</div></div></div>'
 }
@@ -2429,7 +2475,7 @@ function burst(node){
 }
 function reward(){
  ses=null;page='end';busy=false;hint=false;render()
- burst($('.ribbon'));speak(['thanks'])
+ burst($('.ribbon'))
 }
 function good(node){
  if(busy)return
@@ -2469,7 +2515,7 @@ function good(node){
  nextTimer=setTimeout(()=>{
    if(done)return reward()
    busy=false;hint=false;render()
-   if(!ses.look)queue()
+
  },840)
 }
 function wrong(node,why){
@@ -2479,7 +2525,7 @@ function wrong(node,why){
  node.classList.remove('wiggle')
  void node.offsetWidth
  node.classList.add('wiggle')
- queue()
+ stop()
 }
 function pick(node,k){
  if(rid===5){
@@ -2515,24 +2561,14 @@ function hello(){
  clearTimeout(salutation);salutation=setTimeout(()=>box.classList.remove('open'),2200)
 }
 function chooseMode(n){
- const first=page==='entry'
  closeModal()
  store.mode=n;store.chosen=true;save()
- if(first){
-  page='hall';render();hello()
-  return
- }
+ if(page==='entry')page='hall'
  render()
- if(page==='lesson'||page==='round')readOut()
- if(kitchenOpen())kitchenSpeak()
- if(page==='restaurant')rListen()
- if(page==='garden')gardenSpeak()
- if(page==='play'||page==='intro'){
-  if(!ses?.look||hint)queue()
- }
 }
 function click(action,v,node){
  if(busy&&action!=='home')return
+ if(action==='tea-cook'&&teaCooking.includes(v))return openGarden(v)
  if(action==='garden')return openGarden()
  if(page==='garden'&&(action.startsWith('garden-')||action==='hint'))return gardenAction(action,v,node)
  if(action==='restaurant'){
@@ -2579,7 +2615,7 @@ function click(action,v,node){
    if(!ses.placed.includes(v)){ses.active=v;hint=false;save();render();queue()}
    break
   case 'itemVoice':speak([v]);break
-  case 'hide':ses.look=false;hint=false;save();render();queue();break
+  case 'hide':stop();ses.look=false;hint=false;save();render();break
   case 'remove':ses.placed.splice(+v,1);save();render();chime([440]);break
   case 'change':
    ses.count=Math.min(5,Math.max(0,ses.count+Number(v)))
@@ -2590,7 +2626,6 @@ function click(action,v,node){
 document.addEventListener('click',e=>{
  const node=e.target.closest('button')
  if(node&&!node.disabled){
-   try{const ac=audioContext();if(ac.state!=='running')ac.resume().catch(()=>{})}catch{}
    const wasKeyboard=e.detail===0
    click(node.dataset.do,node.dataset.value,node)
    if(wasKeyboard&&!popup.open&&!node.isConnected){
@@ -2672,13 +2707,13 @@ function openSet(n,forceLesson=false){
  sample=L[n].ids[0]
  current=reading.pending[n]||null
  page=current&&!forceLesson?'round':'lesson'
- render();readOut();save()
+ render();save()
 }
 function beginSet(){
  const ids=currentSet().ids
  current=reading.pending[setIndex]||{step:0,order:shuffle(ids),choices:ids.map(()=>shuffle(ids))}
  reading.pending[setIndex]=current;reading.last=setIndex
- page='round';hint=false;feedback='';save();render();readOut()
+ stop();page='round';hint=false;feedback='';save();render()
 }
 function readOut(){
  const id=currentId()
@@ -2780,7 +2815,7 @@ function renderReading(){
 function readingAction(op,val,node){
  switch(op){
   case 'letter-back':shelves();break
-  case 'letter-tab':section=Number(val);shelf();break
+  case 'letter-tab':stop();section=Number(val);shelf();break
   case 'letter-set':openSet(Number(val));break
   case 'letter-review':openSet(setIndex,true);break
   case 'letter-start':beginSet();break
@@ -2793,7 +2828,7 @@ function readingAction(op,val,node){
     feedback='oops';render()
     const miss=$('.signPick[data-value="'+val+'"]')
     miss.classList.add('wiggle');$('.help').classList.add('attention')
-    readOut();break
+    stop();break
    }
    feedback='ok';render();burst($('.signPick.solved'));readOut()
    if(current.step+1===current.order.length){
@@ -2804,10 +2839,10 @@ function readingAction(op,val,node){
   }
   case 'letter-next':{
    if(feedback!=='ok')break
-   hint=false;feedback='';current.step++
+   stop();hint=false;feedback='';current.step++
    if(current.step>=current.order.length){
-    page='prize';render();speak(['thanks']);burst($('.ribbon'))
-   }else{current=reading.pending[setIndex];render();readOut()}
+    page='prize';render();burst($('.ribbon'))
+   }else{current=reading.pending[setIndex];render()}
    save();break
   }
  }
@@ -2880,7 +2915,7 @@ function guestPhrases(){
 }
 function openKitchen(){
  stop();ses=null;rid=-1;busy=false;page='recipes';hint=false;turn=null;bookFocus='';bookPart=0
- render();kitchenSpeak()
+ render()
 }
 function kitchenSpeak(){
  if(page==='prep')return speak([studyKey()])
@@ -2916,7 +2951,7 @@ function chefStart(guest){
  const rows=runRows()
  turn=chef.active[runId]||{step:0,order:rows.map(a=>shuffle(a[3]))}
  chef.active[runId]=turn
- save();render();kitchenSpeak()
+ save();render()
 }
 function chefSay(){
  const [k,,target]=moment(), reveal=hint||stateOfDish==='ok'
@@ -2947,7 +2982,6 @@ function chefPieces(){
  const row=moment(),[k,,a]=row
  const lines=page==='cook'?studyStepParts(k):row[4].map(id=>kitchenLine(id,P[id]||['tasteGood','tasteBad','coldplate'].includes(id)?pic(id):'')).join('')
  modal(tr('Слушай по частям','ཆ་ཤས་རེ་རེ་ཉོན།'),'<div class="orderLines">'+kitchenLine(k,pic(a),'fullOrder')+lines+'</div>','breakdown')
- speak([k])
 }
 function kitchenPrize(){
  const done=runId==='guests',n=recipes.filter(r=>chef.won.includes(r.id)).length
@@ -2971,7 +3005,7 @@ function kitchenClick(action,v,node){
  switch(action){
   case 'chef-book':openKitchen();break
   case 'chef-page':bookPart=Number(v);bookFocus='';stop();render();break
-  case 'chef-recipe':bookPart=0;recipeId=Number(v);chef.last=recipeId;bookFocus='';save();render();kitchenSpeak();break
+  case 'chef-recipe':bookPart=0;recipeId=Number(v);chef.last=recipeId;bookFocus='';stop();save();render();break
   case 'chef-sound':
    if(page==='recipes'){
     bookFocus=v
@@ -3007,7 +3041,7 @@ function kitchenClick(action,v,node){
    if(correct){burst($('.foodCard.correct'));speak([v])}
    else{
     $('.foodCard[data-value="'+v+'"]').classList.add('wiggle')
-    $('.help').classList.add('attention');kitchenSpeak()
+    $('.help').classList.add('attention');stop()
    }
    break
   }
@@ -3016,7 +3050,7 @@ function kitchenClick(action,v,node){
    hint=false;stateOfDish=''
    turn=chef.active[runId]
    if(!turn){page='served';render();burst($('.ribbon'))}else render()
-   kitchenSpeak();break
+   stop();break
  }
 }
 
@@ -3101,13 +3135,14 @@ function startStudy(){
  stop();hint=false;page='prep'
  const p=studyRecord()
  if(!studyList()[p.at]||p.done&&p.at===studyList().length-1)p.at=0
- save();render();speak([studyKey()])
+ save();render()
 }
 function studyTurn(dir){
+ stop()
  const p=studyRecord()
  if(p.at+dir<0){openKitchen();return}
  if(p.at+dir>=studyList().length){p.done=true;p.at=0;save();chefStart(false);return}
- p.at+=dir;save();render();speak([studyKey()])
+ p.at+=dir;save();render()
 }
 function studySelect(i,heard=true){
  const key=studyKey()
@@ -3211,8 +3246,6 @@ function openRestaurant(){
  store.restaurant=diner
  desk='lobby';page='restaurant';rSelect(diner.last)
  rReset()
- rListen()
- voiceURL('rAnd').catch(()=>{})
 }
 function rReset(){
  stop();clearTimeout(nextTimer);hint=false;rReveal=false;rAnswer='';rDrag=null;busy=false
@@ -3243,7 +3276,7 @@ function rStudy(o){
 function rStart(){
  const n=rId()
  if(!rRun())diner.active[n]={phase:'learn',leaf:0,i:0,taps:0,errors:0,used:false,seen:[],learned:false}
- desk='run';rReset();rListen()
+ desk='run';rReset()
 }
 function rCurrent(){
  const s=rRun(),o=rOrder()
@@ -3412,7 +3445,7 @@ function rAdvance(node,q){
   node.style.setProperty('--dropX',(b.x+b.width/2-a.x-a.width/2)+'px')
   node.style.setProperty('--dropY',(b.y+b.height/2-a.y-a.height/2)+'px')
  }
- rPulse(node,()=>{rReset();rListen()},false,760)
+ rPulse(node,rReset,false,760)
 }
 function rPick(k,node){
  const s=rRun(),q=rCurrent()
@@ -3423,11 +3456,11 @@ function rPick(k,node){
   void node.offsetWidth
   node.classList.add('wiggle','miss')
   $('.help').classList.add('attention')
-  speak([k,q.line],.94)
+  stop()
   return
  }
  if(['fine','big','stir'].includes(q.move)){
-  s.working=true;s.taps=0;rPulse(node,()=>{rReset();rListen()},false,380)
+  s.working=true;s.taps=0;rPulse(node,rReset,false,380)
  }else rAdvance(node,q)
 }
 function rWork(node){
@@ -3503,7 +3536,7 @@ function rComplete(){
  const id=rId(),prev=diner.completed[id]
  diner.completed[id]={clean:prev?.clean||!s.errors,best:Math.min(prev?.best??s.errors,s.errors)}
  delete diner.active[id];rAwards=rEarn()
- desk='done';rReset();burst($('.r-congrats'));speak(['thanks'])
+ desk='done';rReset();burst($('.r-congrats'))
 }
 function rDone(){
  const n=rCount()
@@ -3549,7 +3582,6 @@ function rDetails(k){
  const rows=R.actions[k].map((act,i)=>'<div class="r-recipeStep">'+rAudioRow(act,'','',i+1)+
   btn('rest-stepWords',ico('headphones'),'r-replay',tr('Слова шага ','ཚིག་གསར་ ')+num(i+1),act)+'</div>').join('')
  modal(rBookName(),top+rows,'r-pop r-detail')
- speak([k])
 }
 function rBreak(k,fromBook=false,help=false){
  const o=rOrder(),s=rRun()
@@ -3568,7 +3600,6 @@ function rBreak(k,fromBook=false,help=false){
  modal(help?tr('Подсказка','རོགས་རམ།'):tr('Слова и словосочетания','མིང་དང་ཚིག'),header+summary+expl+parts+
  (store.mode===1&&gram?'<p class="r-booknote">'+gram+'</p>':'')+
  btn('rest-parts',ico('headphones')+tr('Слушать по частям','ཚིག་རེ་རེ་ཉོན།'),'jade r-repeat','',k),'r-pop r-break')
- speak([k])
 }
 function rReview(){
  const o=rOrder(),pages=rStudy(o)
@@ -3602,7 +3633,7 @@ function restaurantAction(action,v,node){
   case 'rest-orders':stop();rRound=Math.floor(rId()/10);rGrid();break
   case 'rest-shift':rRound+=Number(v);rGrid();break
   case 'rest-shift-go':rRound=+v;rGrid();break
-  case 'rest-order':closeModal();rSelect(+v);desk='lobby';rReset();rListen();break
+  case 'rest-order':closeModal();rSelect(+v);desk='lobby';rReset();break
   case 'rest-badges':stop();rMedals();break
   case 'rest-recipes':stop();rRecipeMenu();break
   case 'rest-details':rDetails(v);break
@@ -3623,7 +3654,7 @@ function restaurantAction(action,v,node){
    if(s.leaf===0&&+v===-1){desk='lobby';rReset();return}
    if(s.leaf+Number(v)>=rStudy(o).length){s.phase='play';s.learned=true}
    else s.leaf+=Number(v)
-   rReset();rListen();break
+   rReset();break
   case 'rest-pick':rPick(v,node);break
   case 'rest-motion':if(!node.dataset.dragged)rWork(node);break
   case 'rest-serve':rComplete();break
@@ -3632,7 +3663,7 @@ function restaurantAction(action,v,node){
     const t=(rId()+j)%100
     if(!diner.completed[t]){rSelect(t);break}
    }
-   desk='lobby';rReset();rListen();break
+   desk='lobby';rReset();break
   case 'hint':rHelp();break
  }
 }
@@ -3648,7 +3679,7 @@ const marketSets=[
  ['Лук, перец и грибы','ཙོང་དང་སི་པན་དང་ཤ་མོ།'],['С грядки','ཚལ་རིགས།'],['В лавке','ཚོང་ཁང་།']
 ]
 const marketTopics={
- weight:['Покупки на вес','ཀི་ལོ་ལྟར་ཉོ།','Для чайной • от 6 до 100 кг','ཇ་ཁང་ལ་ཀི་ལོ་༦ ནས་ ༡༠༠ བར།','gPotato',G.weights.length],
+ weight:['Покупки на вес','ཀི་ལོ་ལྟར་ཉོ།','Для чайной · 6–100 кг','ཇ་ཁང་ལ་ཀི་ལོ་༦ ནས་ ༡༠༠ བར།','gPotato',G.weights.length],
  numbers:['Числа','གྲངས་ཀ','Научись считать от 6 до 100','༦ ནས་ ༡༠༠ བར།','medBook',10],
  shop:['Поштучно','ཉོ་ཆ།','Фрукты, овощи и другие продукты','ཅ་ལག་དང་གྲངས་ཀ་འདེམས།','gBasket',G.foodsets.length],
  taste:['Соль и перец','ཚྭ་དང་སི་པན།','Послушай пожелания гостя','མགྲོན་པོའི་སྐད་ཆར་ཉོན།','gChili',1],
@@ -3689,23 +3720,25 @@ function gardenLearn(){
  return rows
 }
 function gardenKey(){
- if(!market)return 'gMarket'
+ if(!market)return null
  const s=gRun()
  if(s.phase==='done')return 'thanks'
  return s.phase==='learn'?gardenLearn()[s.leaf]:s.order[s.i]
 }
-function gardenSpeak(){speak([gardenKey()])}
-function gardenShow(play=true){
+function gardenSpeak(){if(market)speak([gardenKey()])}
+function gardenShow(play=false){
  hint=false;stop();clearTimeout(noticeId);$('#notice').classList.remove('show');save();render()
  if(play)gardenSpeak()
 }
-function openGarden(){
+function openGarden(topic=null){
  closeModal();clearTimeout(nextTimer);busy=false;page='garden';market=null
  if(!store.garden)store.garden={at:{},lessons:{}}
+ if(topic)return gardenEnter(topic,gMemo().at[topic]||0)
  gardenShow()
 }
 function gardenEnter(t,i){
  closeModal();market=t
+ if(teaCooking.includes(t))gMemo().lastTea=t
  gMemo().at[t]=i
  const id=gKey(t,i)
  if(!gLesson(t,i))gMemo().lessons[id]={phase:'learn',leaf:0,done:false,i:0}
@@ -3733,7 +3766,7 @@ function gardenQuestion(){
 }
 function gardenStudyText(k,show=true){
  return '<span class="gText">'+(withLetters()?tib(W[k].bo):'')+
-  (show&&!bo()?'<span>'+W[k].ru+'</span>':!withLetters()?'<span>Послушать ещё раз</span>':'')+'</span>'
+  (show&&!bo()?'<span>'+W[k].ru+'</span>':!withLetters()?'<span>Послушать</span>':'')+'</span>'
 }
 function gardenPic(k){
  if(k==='gKg')return '<b class="gKilogram">'+tr('кг','ཀི་ལོ་')+'</b>'
@@ -3791,13 +3824,13 @@ function gardenHub(){
  const complete=t=>Array.from({length:marketTopics[t][5]},(_,i)=>gLesson(t,i)?.done).filter(Boolean).length
  const weight=marketTopics.weight
  const banner=btn('garden-topic',gScale('potato')+'<span><strong>'+gTitle('weight')+'</strong><small>'+tr(weight[2],weight[3])+'</small></span><b>'+gSpan(complete('weight'),10)+ico('next')+'</b>','gWelcome gWeightLink','','weight')
- return banner+'<nav class="gTiles">'+Object.entries(marketTopics).filter(([t])=>t!=='weight').map(([t,a])=>{
-  const total=t==='taste'?8:a[5],count=t==='taste'?(gLesson(t,0)?.done?8:gLesson(t,0)?.i||0):complete(t)
+ return banner+'<nav class="gTiles">'+Object.entries(marketTopics).filter(([t])=>t!=='weight'&&!teaCooking.includes(t)).map(([t,a])=>{
+  const total=a[5],count=complete(t)
   return btn('garden-topic','<span class="gBadge">'+(count===total?ico('tick'):gSpan(count,total))+'</span><span class="gDraw">'+gardenPic(a[4])+'</span><strong>'+gTitle(t)+'</strong><small>'+tr(a[2],a[3])+'</small><span class="gMeter"><i style="width:'+100*count/total+'%"></i></span>','gTile','',t)
  }).join('')+'</nav>'
 }
 function gardenHead(){
- const back=btn('garden-back',ico('next'),'disc gBack',tr('К занятиям на рынке','ཁྲོམ་ར།'))
+ const back=btn('garden-back',ico('next'),'disc gBack',teaCooking.includes(market)?miniGamesTitle():tr('К занятиям на рынке','ཁྲོམ་ར།'))
  const name=market&&marketTopics[market][5]>1?btn('garden-sets',gSetTitle(market,gIndex())+ico('chevron'),'pill gPicker'):market?'<h2>'+gTitle(market)+'</h2>':'<h2>'+tr('На рынке','ཁྲོམ་ར།')+'</h2>'
  return '<header class="gTop"><div>'+homeButton()+(market?back:bookButton())+'</div>'+name+'<div>'+topMode()+'</div></header>'
 }
@@ -3806,7 +3839,8 @@ function gardenHero(k,studying=false){
  const show=studying||hint||s.phase==='ok'
  const img=studying?gardenPic(k):market==='weight'?pic('chefLearn'):k==='rSubmit'?gardenPic(G.recipes[gIndex()].fruit?'gFruitSalad':'gSalad'):pic(asked?'chefCook':marketGuests[(gIndex()+(market==='salad'?0:s.i))%8])
  const action=tr('Слушать','ཉོན།')
- return '<div class="gVoice"><div class="gFace">'+img+'</div>'+
+ const product=studying&&marketOrders[k]?.item
+ return '<div class="gVoice">'+btn('garden-picture',img,'gFace',product?label(product):action,product||k)+
  btn('garden-hear','<span class="gListen">'+ico('sound')+'</span>'+gardenStudyText(k,show),'gTalk',action)+'</div>'
 }
 const gNextLabel=()=>tr('Дальше','རྗེས་མ།')
@@ -3857,7 +3891,7 @@ function gardenCount(k){
  if(f.parts)return '<div class="gWeigh">'+gScale(f.item,s.count)+'<div class="gStepper">'+step(-10)+step(-1)+
    btn('garden-number',ico('sound'),'disc',tr('Послушать вес','ཉོན།'),s.count,!s.count)+step(1)+step(10)+'</div></div>'
  return '<div class="gCounting"><div class="gProduce">'+Array.from({length:s.count},()=>gardenPic(f.item)).join('')+(s.count?'':pic('gBasket'))+'</div>'+
- '<div class="gStepper">'+step(-10)+step(-1)+'<b>'+num(s.count)+'</b>'+step(1)+step(10)+'</div></div>'
+ '<div class="gStepper">'+step(-10)+step(-1)+btn('garden-number','<b>'+num(s.count)+'</b>'+ico('sound'),'gQuantity',tr('Послушать количество','གྲངས་ཀ་ཉོན།'),s.count,!s.count)+step(1)+step(10)+'</div></div>'
 }
 function gardenPlay(){
  const k=gardenKey(),s=gRun(),done=s.phase==='ok'
@@ -3871,7 +3905,7 @@ function gardenPlay(){
 }
 function gardenDone(){
  const i=gIndex(),more=i+1<marketTopics[market][5]
- const next=more?tr('Следующий урок','སློབ་ཚན་རྗེས་མ།'):tr('На рынок','ཁྲོམ་ར།')
+ const next=more?tr(market==='salad'?'Дальше':'Следующий урок','སློབ་ཚན་རྗེས་མ།'):teaCooking.includes(market)?tr('К играм','རྩེད་མོ།'):tr('На рынок','ཁྲོམ་ར།')
  const r=G.recipes[i]
  const dish=market==='salad'?(r.fruit?'gFruitSalad':'gSalad'):'medCheck'
  return '<section class="gDone"><div>'+pic(dish)+'</div><h2>'+tr(market==='salad'?'Салат подан!':'Отлично!','ཡག་པོ་བྱུང་སོང་།')+'</h2><p>'+gSetTitle(market,i)+' · '+gSpan(gRun().order.length,gRun().order.length)+'</p>'+
@@ -3879,12 +3913,12 @@ function gardenDone(){
 }
 function gardenRender(){
  const phase=market?gRun().phase:'hub'
- game.innerHTML='<div class="garden g-'+phase+(market==='weight'?' gWeight':'')+'">'+gardenHead()+(phase==='hub'?gardenHub():phase==='learn'?gardenStudy():phase==='done'?gardenDone():gardenPlay())+'</div>'
+ game.innerHTML='<div class="garden g-'+phase+(market==='weight'?' gWeight':teaCooking.includes(market)?' gTea':'')+'">'+gardenHead()+(phase==='hub'?gardenHub():phase==='learn'?gardenStudy():phase==='done'?gardenDone():gardenPlay())+'</div>'
 }
 function gardenWrong(node){
  node.animate?.([{translate:'0'},{translate:'-5px'},{translate:'5px'},{translate:'0'}],{duration:240})
  notice(tr('Попробуй ещё раз','སླར་ཡང་ཚོད་ལྟོས།'))
- gardenSpeak()
+ stop()
 }
 function gardenCorrect(node){
  const s=gRun()
@@ -3896,19 +3930,23 @@ function gardenCorrect(node){
 }
 function gardenAction(a,v,node){
  if(a==='garden-topic')return gardenEnter(v,gMemo().at[v]||0)
- if(a==='garden-back')return openGarden()
+ if(a==='garden-back'){
+  if(teaCooking.includes(market)){market=null;lobby();teaGames();return}
+  return openGarden()
+ }
  if(!market)return
  const s=gRun(),k=gardenKey(),learn=gardenLearn()
  switch(a){
   case 'garden-sets':return gardenChooser()
   case 'garden-weigh':return gardenEnter('weight',gIndex())
   case 'garden-set':return gardenEnter(market,+v)
+  case 'garden-picture':return speak([v])
   case 'garden-hear':return gardenSpeak()
   case 'garden-parts':return gardenBreakdown()
   case 'garden-word':
    game.querySelectorAll('.gSelected').forEach(el=>el.classList.remove('gSelected'))
    node.classList.add('gSelected');return speak([v])
-  case 'garden-num':s.leaf=+v;return gardenShow()
+  case 'garden-num':s.leaf=+v;return gardenShow(true)
   case 'garden-leaf':s.leaf=(s.leaf+learn.length+Number(v))%learn.length;return gardenShow()
   case 'garden-study':s.review=s.phase;s.leaf=learn.indexOf(k);s.phase='learn';return gardenShow()
   case 'garden-again':s.phase='learn';s.leaf=0;s.i=0;delete s.review;return gardenShow()
@@ -3923,10 +3961,10 @@ function gardenAction(a,v,node){
   case 'garden-answer':
    if(v!==s.target)return gardenWrong(node)
    return gardenCorrect(node)
-  case 'garden-number':return speak(['gKg','n'+s.count])
+  case 'garden-number':return speak(market==='weight'?['gKg','n'+s.count]:['n'+s.count])
   case 'garden-count':
    s.count=Math.min(market==='weight'?100:20,Math.max(0,s.count+Number(v)));save();render()
-   return s.count?speak(['n'+s.count]):stop()
+   return stop()
   case 'garden-check':
    if(s.count!==marketOrders[k].n)return gardenWrong(node)
    return gardenCorrect(node)
