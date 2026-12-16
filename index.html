@@ -4785,7 +4785,11 @@ if(scene)visible.push(bg)
 const welcome=$('#brew')
 whenIllustrated(visible,()=>requestAnimationFrame(()=>{
 document.body.classList.remove('brewing')
-fadeOut(welcome,240,()=>welcome.remove())
+if(onlineArt&&window.parent!==window&&window.name==='shosho-intro'){
+welcome.remove()
+const host=location.hostname==='127.0.0.1'?location.origin:'https://foxsaywawa.tilda.ws'
+window.parent.postMessage('shosho:ready',host)
+}else fadeOut(welcome,240,()=>welcome.remove())
 }),9000)
 }
 })()
